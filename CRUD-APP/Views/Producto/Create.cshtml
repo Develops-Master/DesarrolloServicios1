@@ -1,0 +1,55 @@
+﻿@model CRUD_APP.Models.ProductoModel
+
+@{
+    ViewData["Title"] = "Crear producto";
+}
+
+<h1>Crear producto</h1>
+
+@if (TempData["mensaje"] != null)
+{
+    <div class="alert alert-info">@TempData["mensaje"]</div>
+}
+
+<h4>Producto</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="descripcion" class="form-label"></label>
+                <input asp-for="descripcion" class="form-control" />
+                <span asp-validation-for="descripcion" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="uMedida" class="form-label"></label>
+                <input asp-for="uMedida" class="form-control" />
+                <span asp-validation-for="uMedida" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="precio" class="form-label"></label>
+                <input asp-for="precio" class="form-control" />
+                <span asp-validation-for="precio" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="stock" class="form-label"></label>
+                <input asp-for="stock" class="form-control" />
+                <span asp-validation-for="stock" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">Crear</button>
+                <a asp-action="Index" class="btn btn-secondary">Volver</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

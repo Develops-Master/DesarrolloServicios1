@@ -1,0 +1,75 @@
+﻿@model CRUD_APP.Models.ProductoIndexViewModel
+
+@{
+    ViewData["Title"] = "Productos";
+}
+
+<h1>Productos</h1>
+
+@if (TempData["mensaje"] != null)
+{
+    <div class="alert alert-info">@TempData["mensaje"]</div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nuevo producto</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Productos.FirstOrDefault().descripcion)</th>
+            <th>@Html.DisplayNameFor(model => model.Productos.FirstOrDefault().uMedida)</th>
+            <th>@Html.DisplayNameFor(model => model.Productos.FirstOrDefault().precio)</th>
+            <th>@Html.DisplayNameFor(model => model.Productos.FirstOrDefault().stock)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @if (Model.Productos != null && Model.Productos.Any())
+    {
+        foreach (var item in Model.Productos)
+        {
+            <tr>
+                <td>@Html.DisplayFor(_ => item.descripcion)</td>
+                <td>@Html.DisplayFor(_ => item.uMedida)</td>
+                <td>@Html.DisplayFor(_ => item.precio)</td>
+                <td>@Html.DisplayFor(_ => item.stock)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.idProducto">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.idProducto">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.idProducto">Delete</a>
+                </td>
+            </tr>
+        }
+    }
+    else
+    {
+        <tr>
+            <td colspan="5">No hay productos que mostrar.</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@if (Model.TotalPages > 1)
+{
+    <nav>
+        <ul class="pagination">
+            <li class="page-item @(Model.Page == 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page - 1)" asp-route-pageSize="@Model.PageSize">Anterior</a>
+            </li>
+
+            @for (int p = 1; p <= Model.TotalPages; p++)
+            {
+                <li class="page-item @(p == Model.Page ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@p" asp-route-pageSize="@Model.PageSize">@p</a>
+                </li>
+            }
+
+            <li class="page-item @(Model.Page == Model.TotalPages ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page + 1)" asp-route-pageSize="@Model.PageSize">Siguiente</a>
+            </li>
+        </ul>
+    </nav>
+}
